@@ -1467,7 +1467,10 @@ def _GenerateContentResponse_from_vertex(
     setv(
         to_object,
         ['candidates'],
-        [item for item in getv(from_object, ['candidates'])],
+        [
+            _Candidate_from_mldev(item, to_object, root_object)
+            for item in getv(from_object, ['candidates'])
+        ],
     )
 
   if getv(from_object, ['createTime']) is not None:
